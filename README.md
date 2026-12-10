@@ -1,5 +1,7 @@
 # Fixawyy — Smart Facility Maintenance & Service Booking Platform
 > **Digital Egypt Pioneers Initiative (DEPI)** — Ministry of Communications and Information Technology (MCIT)  
+> **Training Company:** [YAT Learning Solutions](https://www.yatlearning.com/Portal/English/Global/Home.aspx)  
+> **Instructor:** [Eng. Ayed Ali](https://www.linkedin.com/in/ayed-ali)  
 > **Track:** Software Development (.NET Track)  
 > **Target Framework:** .NET 10 | ASP.NET Core MVC | Entity Framework Core 10 | SQL Server | SignalR | QuestPDF  
 > **Live Production URL:** [https://fixawyy.runasp.net](https://fixawyy.runasp.net)
@@ -25,10 +27,10 @@
 
 | # | Team Member | Primary Role & Core Module | Key Responsibilities & Delivered Components |
 |---|---|---|---|
-| **1** | **Abdelrahman Mohamed Galal** | **Identity, Security & Technician Directory** | • ASP.NET Core Identity & Role-Based Access Control (RBAC)<br>• Account Registration, Login, and Password Management<br>• Email OTP Verification via custom `IEmailService`<br>• Technician Profiles, Hourly Rates, Specialties & Weekly Schedules<br>• Administrator User Management Dashboard (`/Admin/Users`) |
-| **2** | **Abdelrahman Ahmed Fouad** | **B2C Booking Engine & Customer Review System** | • Residential Technician Catalog & Filter Portal (`/Booking/Technicians`)<br>• Real-time Technician Availability & Slot Booking Engine<br>• Customer Self-Service Portal (`/Booking/MyBookings`)<br>• Technician Job Board & Schedule Tracker (`/Booking/TechnicianBookings`)<br>• Transparent Star-Rating & Review Engine (`/Review/Technician/{id}`) |
-| **3** | **Mohamed Rashed Ramah** | **B2B Facility Maintenance & Smart Prioritization** | • Organization Maintenance Request Workflow (`/Maintenance`)<br>• Facility Hierarchy: Departments & Physical Locations<br>• Multi-Factor Smart Urgency Prioritization Algorithm (`PriorityCalculator`)<br>• Secure Attachment Management (`IAttachmentService`) with MIME validation<br>• Advanced Search, Multi-Filter, Sorting & Pagination System |
-| **4** | **Bassel Amr Mahmoud** | **Operations Dispatcher, SignalR Hub, Analytics & Cloud Architecture** | • Central Facility Dispatcher Operations Board (`/Dispatcher`)<br>• Smart Technician Matching & Auto-Assignment Algorithm<br>• Real-Time WebSockets Push Notification Hub (`/hubs/notifications`)<br>• Executive Analytics Engine & Chart.js Metrics (`/api/analytics`)<br>• Branded PDF Report Generation (QuestPDF) & CSV Data Export<br>• Cloud Hosting on MonsterASP & GitHub Actions CI/CD Pipeline |
+| **1** | **Abdelrahman Mohamed Galal**<br>[LinkedIn](https://www.linkedin.com/in/abdelrahman-mohamed-7a7621292/) | **Identity, Security & Technician Directory** | • ASP.NET Core Identity & Role-Based Access Control (RBAC)<br>• Account Registration, Login, and Password Management<br>• Email OTP Verification via custom `IEmailService`<br>• Technician Profiles, Hourly Rates, Specialties & Weekly Schedules<br>• Administrator User Management Dashboard (`/Admin/Users`) |
+| **2** | **Abdelrahman Ahmed Fouad**<br>[LinkedIn](https://www.linkedin.com/in/abdelrahman-ahmed-b78557357) | **B2C Booking Engine & Customer Review System** | • Residential Technician Catalog & Filter Portal (`/Booking/Technicians`)<br>• Real-time Technician Availability & Slot Booking Engine<br>• Customer Self-Service Portal (`/Booking/MyBookings`)<br>• Technician Job Board & Schedule Tracker (`/Booking/TechnicianBookings`)<br>• Transparent Star-Rating & Review Engine (`/Review/Technician/{id}`) |
+| **3** | **Mohamed Rashed Ramah**<br>[LinkedIn](https://www.linkedin.com/in/mohamed-rashed-ramah) | **B2B Facility Maintenance & Smart Prioritization** | • Organization Maintenance Request Workflow (`/Maintenance`)<br>• Facility Hierarchy: Departments & Physical Locations<br>• Multi-Factor Smart Urgency Prioritization Algorithm (`PriorityCalculator`)<br>• Secure Attachment Management (`IAttachmentService`) with MIME validation<br>• Advanced Search, Multi-Filter, Sorting & Pagination System |
+| **4** | **Bassel Amr Mahmoud**<br>[LinkedIn](https://www.linkedin.com/in/bassel-amr-981158370/) | **Operations Dispatcher, SignalR Hub, Analytics & Cloud Architecture** | • Central Facility Dispatcher Operations Board (`/Dispatcher`)<br>• Smart Technician Matching & Auto-Assignment Algorithm<br>• Real-Time WebSockets Push Notification Hub (`/hubs/notifications`)<br>• Executive Analytics Engine & Chart.js Metrics (`/api/analytics`)<br>• Branded PDF Report Generation (QuestPDF) & CSV Data Export<br>• Cloud Hosting on MonsterASP & GitHub Actions CI/CD Pipeline |
 
 ---
 
@@ -74,7 +76,7 @@
 
 ---
 
-## 🛠️ Technology Stack & Architecture
+## 🛠️ Technology Stack
 
 | Layer | Technologies & Libraries |
 |---|---|
@@ -86,64 +88,6 @@
 | **Document Generation** | QuestPDF `2026.9.2` (Community License) for PDF generation |
 | **Front-End & UI** | Razor Views, Bootstrap 5.3.3, Bootstrap Icons 1.11.3, Chart.js, jQuery Validation |
 | **Cloud Hosting & CI/CD** | MonsterASP.NET (IIS Windows Hosting), WebDeploy (MSDeploy), GitHub Actions |
-
----
-
-## 🏛️ System Architecture & Entity Relationships
-
-The application follows a clean modular design within an ASP.NET Core MVC project:
-
-```text
-Fixawyy/
-├── Context/                # EF Core AppDbContext, Model Configurations & Database Seeders
-├── Controllers/            # MVC Web Controllers & RESTful API Controllers
-│   ├── AccountController.cs          # Authentication, OTP, Profile management
-│   ├── AdminController.cs            # Super-Admin user and role management
-│   ├── AnalyticsApiController.cs     # KPI endpoints, CSV/PDF export
-│   ├── AssignmentApiController.cs    # Dispatcher suggestion & auto-assign APIs
-│   ├── BookingController.cs          # B2C Technician discovery & booking
-│   ├── DepartmentController.cs       # B2B Department management
-│   ├── DispatcherController.cs       # Operations dispatch board
-│   ├── LocationController.cs         # B2B Location management
-│   ├── MaintenanceController.cs      # B2B Request creation & tracking
-│   ├── MaintenanceRequestController.cs # B2B Request REST API
-│   ├── ReviewController.cs           # Post-service customer reviews
-│   └── TechnicianController.cs       # Technician directory & schedule display
-├── DTOs/                   # Data Transfer Objects for API requests and responses
-├── Hubs/                   # SignalR WebSocket Hubs (NotificationHub)
-├── Migrations/             # EF Core database migrations & model snapshot
-├── Model Views/            # Strongly-typed Razor ViewModels
-├── Models/                 # Database entities (MaintenanceTicket, Booking, Review, etc.)
-├── Properties/             # Launch settings & MonsterASP WebDeploy publish profile
-├── Services/               # Business logic, Priority calculation, Analytics, PDF generator
-├── Views/                  # Razor templates organized by controller
-└── wwwroot/                # Static assets (CSS, JavaScript, uploaded images, libraries)
-```
-
-### Core Entity Relationships
-
-```mermaid
-erDiagram
-    ApplicationUser ||--o| TechnicianProfile : "owns profile"
-    ApplicationUser ||--o{ MaintenanceTicket : "submits"
-    ApplicationUser ||--o{ Booking : "books as customer"
-    ApplicationUser ||--o{ Review : "authors review"
-
-    TechnicianProfile ||--o{ TechnicianSpecialty : "has specialties"
-    Specialty ||--o{ TechnicianSpecialty : "categorizes"
-    TechnicianProfile ||--o{ TechnicianSchedule : "has schedule"
-    TechnicianProfile ||--o{ Assignment : "is assigned to"
-    TechnicianProfile ||--o{ Booking : "receives bookings"
-    TechnicianProfile ||--o{ Review : "receives ratings"
-
-    MaintenanceTicket ||--o{ Assignment : "dispatched to"
-    MaintenanceTicket ||--o{ TicketAttachment : "contains files"
-    MaintenanceTicket }o--|| Department : "belongs to"
-    MaintenanceTicket }o--|| Location : "occurs at"
-
-    Booking ||--o{ BookingItem : "includes tasks"
-    Booking ||--o| Review : "yields review"
-```
 
 ---
 
@@ -255,5 +199,8 @@ The application is deployed live with an initialized, fully-seeded cloud databas
 
 ---
 
-## 📄 License & Academic Attribution
+## 📄 Supervision & Academic Attribution
 Developed as the official graduation project for the **Digital Egypt Pioneers Initiative (DEPI)**, Software Development Track (.NET & Web Development), under the supervision of the Ministry of Communications and Information Technology (MCIT), Egypt.
+
+* **Training Company:** [YAT Learning Solutions](https://www.yatlearning.com/Portal/English/Global/Home.aspx)
+* **Instructor:** [Eng. Ayed Ali](https://www.linkedin.com/in/ayed-ali)
