@@ -1,3 +1,4 @@
+
 using Fixawyy.DTOs;
 using Fixawyy.Model_Views;
 using Fixawyy.Models;
@@ -30,10 +31,13 @@ public class MaintenanceController : Controller
         _actors = actors;
     }
 
+    // Dashboard
     [HttpGet]
-    public async Task<IActionResult> Dashboard(CancellationToken cancellationToken)
+    public async Task<IActionResult> Dashboard(
+        CancellationToken cancellationToken)
     {
         var actor = await _actors.GetCurrentAsync(User);
+
         if (actor == null)
         {
             return Challenge();
@@ -43,16 +47,20 @@ public class MaintenanceController : Controller
             actor.UserId,
             User.IsInRole(AppRoles.Admin),
             cancellationToken);
+
         ViewBag.CanViewAll = User.IsInRole(AppRoles.Admin);
+
         return View(model);
     }
 
+    // Maintenance Requests List
     [HttpGet]
     public async Task<IActionResult> Index(
         MaintenanceRequestFilterViewModel filter,
         CancellationToken cancellationToken)
     {
         var actor = await _actors.GetCurrentAsync(User);
+
         if (actor == null)
         {
             return Challenge();
@@ -64,16 +72,24 @@ public class MaintenanceController : Controller
             filter,
             cancellationToken);
 
-        model.Filter.Departments = await _departmentService.GetAllAsync(cancellationToken);
-        model.Filter.Locations = await _locationService.GetAllAsync(cancellationToken);
+        model.Filter.Departments =
+            await _departmentService.GetAllAsync(cancellationToken);
+
+        model.Filter.Locations =
+            await _locationService.GetAllAsync(cancellationToken);
+
         ViewBag.CanViewAll = User.IsInRole(AppRoles.Admin);
+
         return View(model);
     }
 
+    // Create Maintenance Request - GET
     [HttpGet]
-    public async Task<IActionResult> Create(CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(
+        CancellationToken cancellationToken)
     {
         var actor = await _actors.GetCurrentAsync(User);
+
         if (actor == null)
         {
             return Challenge();
@@ -82,6 +98,7 @@ public class MaintenanceController : Controller
         return View(await BuildCreateModelAsync(cancellationToken));
     }
 
+    // Create Maintenance Request - POST
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
@@ -89,6 +106,7 @@ public class MaintenanceController : Controller
         CancellationToken cancellationToken)
     {
         var actor = await _actors.GetCurrentAsync(User);
+
         if (actor == null)
         {
             return Challenge();
@@ -117,6 +135,7 @@ public class MaintenanceController : Controller
                 actor.UserId);
 
             var attachmentsFailed = false;
+
             if (model.Attachments.Count > 0)
             {
                 try
@@ -130,29 +149,39 @@ public class MaintenanceController : Controller
                 }
                 catch (InvalidDataException ex)
                 {
-                    TempData["ErrorMessage"] = $"Request created, but attachments were not uploaded: {ex.Message}";
+                    TempData["ErrorMessage"] =
+                        $"Request created, but attachments were not uploaded: {ex.Message}";
+
                     attachmentsFailed = true;
                 }
             }
 
             if (!attachmentsFailed)
             {
-                TempData["SuccessMessage"] = "Maintenance request created successfully.";
+                TempData["SuccessMessage"] =
+                    "Maintenance request created successfully.";
             }
+
             return RedirectToAction(nameof(Details), new { id = requestId });
         }
         catch (ArgumentException ex)
         {
             ModelState.AddModelError(string.Empty, ex.Message);
+
             await PopulateCreateModelAsync(model, cancellationToken);
+
             return View(model);
         }
     }
 
+    // Maintenance Request Details
     [HttpGet]
-    public async Task<IActionResult> Details(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Details(
+        int id,
+        CancellationToken cancellationToken)
     {
         var actor = await _actors.GetCurrentAsync(User);
+
         if (actor == null)
         {
             return Challenge();
@@ -172,10 +201,14 @@ public class MaintenanceController : Controller
         return model == null ? NotFound() : View(model);
     }
 
+    // Download Attachment
     [HttpGet]
-    public async Task<IActionResult> DownloadAttachment(int attachmentId, CancellationToken cancellationToken)
+    public async Task<IActionResult> DownloadAttachment(
+        int attachmentId,
+        CancellationToken cancellationToken)
     {
         var actor = await _actors.GetCurrentAsync(User);
+
         if (actor == null)
         {
             return Challenge();
@@ -192,11 +225,15 @@ public class MaintenanceController : Controller
             : File(download.Content, download.ContentType, download.FileName);
     }
 
+    // Delete Attachment
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteAttachment(int attachmentId, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteAttachment(
+        int attachmentId,
+        CancellationToken cancellationToken)
     {
         var actor = await _actors.GetCurrentAsync(User);
+
         if (actor == null)
         {
             return Challenge();
@@ -209,23 +246,35 @@ public class MaintenanceController : Controller
             cancellationToken);
 
         TempData[result.Succeeded ? "SuccessMessage" : "ErrorMessage"] =
-            result.Succeeded ? "Attachment deleted successfully." : result.Error;
-        return RedirectToAction(nameof(Details), new { id = Request.Query["ticketId"].ToString() });
+            result.Succeeded
+                ? "Attachment deleted successfully."
+                : result.Error;
+
+        return RedirectToAction(
+            nameof(Details),
+            new { id = Request.Query["ticketId"].ToString() });
     }
 
+    // Build Create Model
     private async Task<CreateMaintenanceRequestViewModel> BuildCreateModelAsync(
         CancellationToken cancellationToken)
     {
         var model = new CreateMaintenanceRequestViewModel();
+
         await PopulateCreateModelAsync(model, cancellationToken);
+
         return model;
     }
 
+    // Populate Create Model
     private async Task PopulateCreateModelAsync(
         CreateMaintenanceRequestViewModel model,
         CancellationToken cancellationToken)
     {
-        model.Departments = await _departmentService.GetAllAsync(cancellationToken);
-        model.Locations = await _locationService.GetAllAsync(cancellationToken);
+        model.Departments =
+            await _departmentService.GetAllAsync(cancellationToken);
+
+        model.Locations =
+            await _locationService.GetAllAsync(cancellationToken);
     }
 }
