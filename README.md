@@ -51,15 +51,19 @@
 * **Verified Customer Review System (`ReviewController`, `ReviewService`):** Implemented a post-service rating system allowing customers who completed a booking to submit 1-to-5 star ratings and written feedback, automatically recalculating the technician's cumulative score and review count.
 
 #### 🔹 Teammate 3: Mohamed Rashed Ramah
-* **B2B Enterprise Ticketing Module (`MaintenanceController`, `MaintenanceRequestService`):** Architected the organization maintenance submission workflow allowing corporate employees, facility admins, and department heads to log detailed incident reports.
-* **Facility Hierarchy (Departments & Locations):** Created full administrative CRUD modules for organizational structure (`DepartmentController` & `LocationController`), grouping assets across buildings, floors, and specific rooms (e.g., Server Rooms, Laboratories, Conference Rooms).
-* **Smart Multi-Factor Prioritization Engine (`PriorityCalculator`):** Developed an algorithm that computes an incident's urgency score ($Score \in [20, 105]$) from three distinct operational vectors:
-  $$\text{Priority Score} = \text{Impact Scope} + \text{Hazard Level} + \text{Location Criticality}$$
-  * **Impact Scope:** Single Room (10), Entire Department (20), Whole Floor (35), Entire Building (50).
-  * **Hazard Level:** Harmless (5), Minor Risk (15), Dangerous (25), Life Threatening (35).
-  * **Location Criticality:** Storage (5), Office Space (10), Public / Lobby (15), Server Room / Laboratories (20).
-  * *Classification Thresholds:* **Low** (<30) | **Medium** (30–59) | **High** (60–84) | **Critical** (≥85).
-* **Secure Attachment Vault (`AttachmentService`):** Built file upload pipelines supporting photos and diagnostic documents (`.jpg`, `.jpeg`, `.png`, `.pdf`, `.doc`, `.docx`) up to 10 MB, stored securely outside the public web root (`App_Data/Attachments`) with strict authorization checks to prevent unauthorized data access.
+
+* **\*\*B2B Enterprise Ticketing Module (**`MaintenanceController`**, **`MaintenanceRequestService`**):\*\*** Developed the organization maintenance submission workflow, enabling facility employees and administrators to submit detailed maintenance incident reports.
+
+* **\*\*Facility Hierarchy (Departments & Locations):\*\*** Implemented administrative management modules for departments and physical locations, organizing maintenance requests according to the facility's organizational and physical structure, including buildings, floors, and specific rooms.
+
+* **\*\*Smart Multi-Factor Prioritization Engine (**`PriorityCalculator`**):\*\*** Developed an algorithm that evaluates maintenance urgency based on three operational factors:
+  * **\*\*Impact Scope:\*\*** Evaluates the extent of the affected area.
+  * **\*\*Hazard Level:\*\*** Assesses the severity of the reported hazard.
+  * **\*\*Location Criticality:\*\*** Considers the operational importance of the affected location.
+
+* **\*\*Secure Attachment Vault (**`IAttachmentService`**):\*\*** Implemented secure file upload and management for maintenance requests, supporting photos and diagnostic documents (`.jpg`, `.jpeg`, `.png`, `.pdf`, `.doc`, `.docx`) up to 10 MB per file, with file type and MIME validation and storage outside the public web root (`App_Data/Attachments`).
+
+* **\*\*Advanced Search & Request Management:\*\*** Implemented advanced search, multi-criteria filtering, sorting, and pagination to improve maintenance request discovery and management.
 
 #### 🔹 Teammate 4: Bassel Amr Mahmoud
 * **Operations Dispatcher Board (`DispatcherController`, `Views/Dispatcher/Index.cshtml`):** Engineered the single-pane command center for Facility Admins and Super Admins, displaying real-time ticket queues categorized into Pending, Assigned, and In-Progress.
