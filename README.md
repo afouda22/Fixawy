@@ -199,6 +199,11 @@ The application is deployed live with an initialized, fully-seeded cloud databas
 
 ---
 
+## 🤝 Contributing
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+---
+
 ## 📄 Supervision & Academic Attribution
 Developed as the official graduation project for the **Digital Egypt Pioneers Initiative (DEPI)**, Software Development Track (.NET & Web Development), under the supervision of the Ministry of Communications and Information Technology (MCIT), Egypt.
 
